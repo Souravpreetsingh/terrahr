@@ -1,36 +1,105 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TerraHR
 
-## Getting Started
+People & Culture, rooted in warmth. A full-stack HRMS built with Next.js 16,
+React 19, Tailwind CSS v4 and Neon Postgres (Drizzle ORM).
 
-First, run the development server:
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Environment lives in `.env.local`:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+DATABASE_URL=postgresql://…        # Neon pooled connection
+AUTH_SECRET=…                      # HMAC signing secret
+```
 
-## Learn More
+## Demo accounts
 
-To learn more about Next.js, take a look at the following resources:
+Every seeded employee can sign in with the password **`Terra@1234`**.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Role | Email |
+| --- | --- |
+| HR Admin | `elena.vance@terrahr.io` |
+| Employee | `marcus.chen@terrahr.io` |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Product areas
 
-## Deploy on Vercel
+The root route (`/`) opens the sign-in page. Choose an HR administrator or
+employee account; successful sign-in routes each role to its own workspace.
+The former `/welcome` route redirects to sign-in for compatibility.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+HR administrator:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Dashboard with live workforce, attendance, approvals and activity
+- Employee directory, profiles, add/edit employee
+- Attendance dashboard, daily records, monthly calendar, employee history, HR corrections, and shift assignment
+- Leave dashboard, request review and decisions, calendar, balances, and editable policies
+- Work-from-home dashboard, request review and decisions, and calendar
+- Payroll dashboard, draft-run processing, payslip generation, review/approval,
+  payout history, employee payslip details, salary records and editable structures
+- Hiring dashboard, job creation/editing, candidate intake and stage pipeline, interviews and feedback,
+  offer management, candidate conversion, and onboarding handoff
+- Onboarding dashboard and checklists
+- Expense dashboard, claims and approvals
+- Support helpdesk, ticket triage and creation, employee conversations, assignment
+  and status/priority management
+
+Employee self-service (`/me/*`):
+
+- Personal dashboard with attendance, leave balances, payslip, requests, timeline
+- Clock in/out and attendance history
+- Leave and WFH applications, balances and request tracking
+- Payslips and salary information
+- Expense claims and submissions
+- Support tickets and conversations
+
+## Architecture
+
+```
+src/app/(auth)/login        Sign in
+src/app/(app)               Authenticated shell + all product routes
+src/app/(app)/me            Employee self-service
+src/components/ui           Terra UI kit
+src/components/layout       Sidebar, topbar, navigation
+src/db/schema.ts            Drizzle schema (23 tables)
+src/lib/auth.ts             Session-backed auth helpers
+src/lib/session.ts          HMAC-signed cookie sessions
+src/lib/actions             Server actions per module
+scripts/schema.sql          Applied DDL
+scripts/seed.mjs            Rich demo data
+```
+
+Authentication uses scrypt password hashing and a signed, http-only session
+cookie. `src/proxy.ts` (Next.js 16 proxy) protects every route and routes each
+role to its own workspace.
+
+Employee self-service has dedicated attendance, leave, WFH, payroll, expense,
+and support pages, including request forms, payslip details, and ticket
+conversations. Older deep links that do not yet have a standalone screen land
+on the matching module page rather than a 404. Unknown module paths still show
+the not-found page.
+
+### Database reset
+
+Destructive — replaces all demo data:
+
+```bash
+node --env-file=.env.local scripts/db-setup.mjs
+node --env-file=.env.local scripts/seed.mjs
+```
+
+## Verification
+
+```bash
+npx tsc --noEmit
+npm run build
+node scripts/smoke.mjs      # requires dev server; audits every route
+```
+
+The visual QA screenshots live in `shots/` (local only).

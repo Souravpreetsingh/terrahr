@@ -1,0 +1,16 @@
+import { chromium } from "playwright";
+const browser = await chromium.launch();
+const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true });
+const page = await context.newPage();
+await page.goto("http://localhost:3000/login", { waitUntil: "networkidle" });
+await page.fill('input[name="email"]', "elena.vance@terrahr.io");
+await page.fill('input[name="password"]', "Terra@1234");
+await page.click('button[type="submit"]');
+await page.waitForURL("**/dashboard", { timeout: 30000 });
+await page.waitForTimeout(800);
+await page.screenshot({ path: "shots/hr-dashboard-mobile.png", fullPage: false });
+await page.click('button[aria-label="Open navigation"]');
+await page.waitForTimeout(500);
+await page.screenshot({ path: "shots/hr-dashboard-mobile-nav.png", fullPage: false });
+console.log("ok");
+await browser.close();

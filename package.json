@@ -6,21 +6,39 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "db:setup": "node --env-file=.env.local scripts/db-setup.mjs",
+    "db:seed": "node --env-file=.env.local scripts/seed.mjs",
+    "qa": "node scripts/smoke.mjs",
+    "cf:build": "npm run build && npx @cloudflare/next-on-pages",
+    "cf:preview": "npm run cf:build && npx wrangler pages dev .vercel/output",
+    "cf:deploy": "npm run cf:build && npx wrangler pages deploy .vercel/output"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
+    "clsx": "^2.1.1",
+    "date-fns": "^4.4.0",
+    "dotenv": "^18.0.10",
+    "drizzle-orm": "^0.45.4",
     "next": "16.5.1",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "tailwind-merge": "^3.7.3",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@cloudflare/next-on-pages": "^1.13.0",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "drizzle-kit": "^0.31.11",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
+    "playwright": "^1.65.2",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "^3.80.0"
   }
 }

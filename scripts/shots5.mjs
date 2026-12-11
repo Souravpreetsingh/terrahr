@@ -1,0 +1,12 @@
+import { chromium } from "playwright";
+const browser = await chromium.launch();
+const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true });
+const page = await context.newPage();
+await page.goto("http://localhost:3000/login", { waitUntil: "networkidle" });
+await page.waitForTimeout(600);
+await page.screenshot({ path: "shots/login-mobile.png", fullPage: true });
+await page.goto("http://localhost:3000/does-not-exist", { waitUntil: "networkidle" });
+await page.waitForTimeout(400);
+await page.screenshot({ path: "shots/not-found.png", fullPage: true });
+console.log("done");
+await browser.close();
