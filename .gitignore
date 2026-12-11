@@ -34,3 +34,7 @@ next-env.d.ts
 *.pem
 .vscode/
 .idea/
+
+# OpenNext
+/.open-next/
+.wrangler/

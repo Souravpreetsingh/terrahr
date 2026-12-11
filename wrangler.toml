@@ -1,21 +1,8 @@
-name = "terrahr"
+﻿name = "terrahr"
+main = ".open-next/worker.js"
 compatibility_date = "2024-12-06"
-pages_build_output_dir = ".vercel/output"
+compatibility_flags = ["nodejs_compat"]
 
-[build]
-command = "npm run build && npx @cloudflare/next-on-pages"
-
-[env.vars]
-# These will be overridden by Cloudflare Pages environment variables
-NODE_ENV = "production"
-
-# Uncomment and configure if using KV for session storage
-# [[kv_namespaces]]
-# binding = "SESSION_KV"
-# id = "your-kv-namespace-id"
-
-# If using D1 instead of Neon, uncomment:
-# [[d1_databases]]
-# binding = "DB"
-# database_name = "terrahr"
-# database_id = "your-d1-database-id"
+[assets]
+directory = ".open-next/assets"
+binding = "ASSETS"
