@@ -11,9 +11,9 @@
     "db:setup": "node --env-file=.env.local scripts/db-setup.mjs",
     "db:seed": "node --env-file=.env.local scripts/seed.mjs",
     "qa": "node scripts/smoke.mjs",
-    "cf:build": "npm run build && npx @cloudflare/next-on-pages",
-    "cf:preview": "npm run cf:build && npx wrangler pages dev .vercel/output",
-    "cf:deploy": "npm run cf:build && npx wrangler pages deploy .vercel/output"
+    "cf:build": "npx --no-install opennextjs-cloudflare build",
+    "cf:preview": "npx --no-install opennextjs-cloudflare build && npx wrangler dev",
+    "cf:deploy": "npx --no-install opennextjs-cloudflare build && npx wrangler deploy"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",
