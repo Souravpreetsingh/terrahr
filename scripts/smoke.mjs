@@ -217,8 +217,8 @@ await page.setViewportSize({ width: 1440, height: 1000 });
 const loginFlowFailures = [];
 const loginResponse = await page.goto(`${BASE}/login`, { waitUntil: "networkidle" });
 const accountGroup = page.getByRole("group", { name: "Choose an account type" });
-const hrAccount = accountGroup.getByRole("button", { name: /HR Admin Elena Vance/ });
-const employeeAccount = accountGroup.getByRole("button", { name: /Employee Marcus Chen/ });
+const hrAccount = accountGroup.getByRole("button", { name: /HR Admin Simran Kaur/ });
+const employeeAccount = accountGroup.getByRole("button", { name: /Employee Harpreet Singh/ });
 if (
   loginResponse?.status() !== 200 ||
   (await hrAccount.count()) !== 1 ||
