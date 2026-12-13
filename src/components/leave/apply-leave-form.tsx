@@ -327,9 +327,9 @@ export function ApplyLeaveForm({
 
         {selected && !selected.requiresApproval ? (
           <Alert tone="warning" title="Approval policy">
-            {selected.name} normally does not require approval, but this demo
-            keeps every request in the review queue for a consistent audit
-            trail.
+            {selected.name} normally does not require approval, but this
+            workspace keeps every request in the review queue for a consistent
+            audit trail.
           </Alert>
         ) : null}
       </aside>

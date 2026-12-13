@@ -34,7 +34,7 @@ export async function createEmployeeAction(
   const jobTitle = text(formData, "jobTitle");
   const departmentId = optionalId(formData.get("departmentId"));
   const joinedOn = text(formData, "joinedOn");
-  const password = text(formData, "password") || "Bix@2020";
+  const password = text(formData, "password") || "Fbx@2026!";
   const role = text(formData, "role") === "hr_admin" ? "hr_admin" : "employee";
 
   const fieldErrors: Record<string, string> = {};
@@ -62,7 +62,7 @@ export async function createEmployeeAction(
   }
 
   const countRows = await db.select({ value: sql<number>`count(*)` }).from(employees);
-  const nextCode = `THR-${String(Number(countRows[0]?.value ?? 0) + 1).padStart(3, "0")}`;
+  const nextCode = `FBX-${String(Number(countRows[0]?.value ?? 0) + 1).padStart(3, "0")}`;
 
   const inserted = await db
     .insert(employees)

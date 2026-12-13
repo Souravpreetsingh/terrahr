@@ -24,8 +24,8 @@ async function snap(name, path, fullPage = true) {
 await snap("login", "/login");
 
 // Login as HR
-await page.fill('input[name="email"]', "simran.kaur@freelancersbix.com");
-await page.fill('input[name="password"]', "Bix@2020");
+await page.fill('input[name="email"]', "info@freelancersbix.com");
+await page.fill('input[name="password"]', "Fbx@2026!");
 await page.click('button[type="submit"]');
 await page.waitForURL("**/dashboard", { timeout: 20000 });
 await page.waitForTimeout(800);
@@ -39,8 +39,8 @@ await snap("add-employee", "/employees/new");
 // Employee login
 await context.clearCookies();
 await page.goto(`${base}/login`, { waitUntil: "networkidle" });
-await page.fill('input[name="email"]', "harpreet.singh@freelancersbix.com");
-await page.fill('input[name="password"]', "Bix@2020");
+await page.fill('input[name="email"]', "info@freelancersbix.com");
+await page.fill('input[name="password"]', "Fbx@2026!");
 await page.click('button[type="submit"]');
 await page.waitForTimeout(2500);
 await page.screenshot({ path: `${shots}/employee-home.png`, fullPage: true });

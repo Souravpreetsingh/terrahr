@@ -828,7 +828,7 @@ export async function convertCandidateAction(
   }
 
   const countRows = await db.select({ value: sql<number>`count(*)` }).from(employees);
-  const nextCode = `THR-${String(Number(countRows[0]?.value ?? 0) + 1).padStart(3, "0")}`;
+  const nextCode = `FBX-${String(Number(countRows[0]?.value ?? 0) + 1).padStart(3, "0")}`;
 
   const inserted = await db
     .insert(employees)

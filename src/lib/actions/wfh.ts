@@ -48,7 +48,7 @@ function wfhCode(id: number) {
 
 function wfhRedirect(base: string, decision: "approved" | "rejected"): never {
   const safe = base.startsWith("/wfh") ? base : "/wfh/requests";
-  const url = new URL(safe, "https://terrahr.local");
+  const url = new URL(safe, "https://freelancersbix.local");
   url.searchParams.set("decided", decision);
   redirect(`${url.pathname}${url.search}`);
 }

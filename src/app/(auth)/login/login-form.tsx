@@ -6,21 +6,6 @@ import Link from "next/link";
 import { loginAction, type LoginState } from "@/lib/actions/auth";
 import { Icon } from "@/components/ui/icon";
 
-const demoAccounts = [
-  {
-    label: "HR Admin",
-    name: "Simran Kaur",
-    email: "simran.kaur@freelancersbix.com",
-    color: "#2f5d46",
-  },
-  {
-    label: "Employee",
-    name: "Harpreet Singh",
-    email: "harpreet.singh@freelancersbix.com",
-    color: "#4a7c59",
-  },
-];
-
 function SubmitButton() {
   const { pending } = useFormStatus();
   return (
@@ -41,11 +26,8 @@ function SubmitButton() {
 
 export function LoginForm({ next }: { next?: string }) {
   const [state, formAction] = useActionState<LoginState, FormData>(loginAction, {});
-  const [email, setEmail] = useState("simran.kaur@freelancersbix.com");
-  const [password, setPassword] = useState("Bix@2020");
-  const [selectedAccount, setSelectedAccount] = useState<string | null>(
-    demoAccounts[0].email,
-  );
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [visible, setVisible] = useState(false);
 
   return (
@@ -81,62 +63,6 @@ export function LoginForm({ next }: { next?: string }) {
         </div>
       ) : null}
 
-      <div className="mb-5">
-        <p className="mb-2 text-sm font-semibold text-on-surface">
-          Choose your sign-in account
-        </p>
-        <div
-          role="group"
-          aria-label="Choose an account type"
-          className="grid grid-cols-1 gap-3 sm:grid-cols-2"
-        >
-          {demoAccounts.map((account) => {
-            const selected = selectedAccount === account.email;
-            return (
-              <button
-                key={account.email}
-                type="button"
-                aria-pressed={selected}
-                onClick={() => {
-                  setSelectedAccount(account.email);
-                  setEmail(account.email);
-                  setPassword("Bix@2020");
-                }}
-                className={`flex items-center gap-2.5 rounded-[12px] border px-3.5 py-2.5 text-left transition-all active:scale-[0.99] ${
-                  selected
-                    ? "border-primary bg-primary-fixed/25 ring-1 ring-primary/30"
-                    : "border-outline-variant/60 bg-surface-container-low hover:border-outline-variant hover:bg-surface-container"
-                }`}
-              >
-                <span
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[11px] font-extrabold"
-                  style={{
-                    backgroundColor: `${account.color}1f`,
-                    color: account.color,
-                  }}
-                >
-                  {account.name
-                    .split(" ")
-                    .map((part) => part[0])
-                    .join("")}
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-xs font-bold text-on-surface">
-                    {account.label}
-                  </span>
-                  <span className="block truncate text-[11px] text-on-surface-variant">
-                    {account.name}
-                  </span>
-                </span>
-              </button>
-            );
-          })}
-        </div>
-        <p className="mt-2 text-xs text-on-surface-variant">
-          After sign-in, you’ll go to the workspace for your account.
-        </p>
-      </div>
-
       <form action={formAction} className="space-y-4">
         {next ? <input type="hidden" name="next" value={next} /> : null}
         <div>
@@ -155,11 +81,8 @@ export function LoginForm({ next }: { next?: string }) {
               autoComplete="email"
               required
               value={email}
-              onChange={(event) => {
-                setEmail(event.target.value);
-                setSelectedAccount(null);
-              }}
-              placeholder="you@company.com"
+              onChange={(event) => setEmail(event.target.value)}
+              placeholder="you@freelancersbix.com"
               className="w-full rounded-[12px] border border-outline-variant/60 bg-surface-container-low py-3 pl-11 pr-4 text-sm text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25"
             />
           </div>
@@ -207,7 +130,7 @@ export function LoginForm({ next }: { next?: string }) {
             <span className="text-sm text-on-surface-variant">Remember me</span>
           </label>
           <Link
-            href="mailto:people@freelancersbix.com?subject=Password%20reset"
+            href="mailto:info@freelancersbix.com?subject=Password%20reset"
             className="text-sm font-semibold text-primary hover:text-on-primary-fixed-variant"
           >
             Forgot password?
@@ -218,10 +141,13 @@ export function LoginForm({ next }: { next?: string }) {
       </form>
 
       <p className="mt-5 text-center text-[11px] leading-relaxed text-on-surface-variant">
-        Demo password for every seeded account:{" "}
-        <span className="rounded bg-surface-container px-1.5 py-0.5 font-bold text-on-surface">
-          Bix@2020
-        </span>
+        Access is managed by People &amp; Operations.{" "}
+        <a
+          href="mailto:info@freelancersbix.com"
+          className="font-semibold text-primary hover:underline"
+        >
+          Contact us
+        </a>
       </p>
     </div>
   );

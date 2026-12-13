@@ -72,7 +72,7 @@ function requestCode(id: number) {
 
 function leaveRedirect(base: string, decision: "approved" | "rejected"): never {
   const safe = base.startsWith("/leave") ? base : "/leave/requests";
-  const url = new URL(safe, "https://terrahr.local");
+  const url = new URL(safe, "https://freelancersbix.local");
   url.searchParams.set("decided", decision);
   redirect(`${url.pathname}${url.search}`);
 }

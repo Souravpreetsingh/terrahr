@@ -62,7 +62,7 @@ export function EmployeeForm({
   defaults = {},
   submitLabel = "Create employee",
   cancelHref,
-  passwordHint = "The employee can sign in immediately. Leave blank to use Bix@2020.",
+  passwordHint = "The employee can sign in immediately. Leave blank to use the temporary password Fbx@2026!.",
 }: {
   action: (state: EmployeeFormState, formData: FormData) => Promise<EmployeeFormState>;
   departments: { id: number; name: string }[];

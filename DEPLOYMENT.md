@@ -71,7 +71,7 @@ Run these against the same Neon database the Worker uses:
 
 ```bash
 npm run db:setup     # apply schema
-npm run db:seed      # load the FreelancersBix organisation
+npm run db:seed      # load the clean FreelancersBix workspace (one admin, no sample people)
 ```
 
 Both are destructive/reseeding operations — see `README.md` before running them

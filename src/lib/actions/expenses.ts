@@ -35,7 +35,7 @@ function isISODate(value: string) {
 }
 
 function redirectWith(path: string, key: string, value: string): never {
-  const url = new URL(path, "http://terrahr.local");
+  const url = new URL(path, "http://freelancersbix.local");
   url.searchParams.set(key, value);
   redirect(`${url.pathname}${url.search}`);
 }

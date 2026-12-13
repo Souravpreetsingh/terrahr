@@ -17,8 +17,9 @@ Internal guide for parallel module work. Read this before writing code, then rea
   `src/app/globals.css`, `src/app/layout.tsx`, or shared files in
   `src/components/ui/**` and `src/components/layout/**`. If the UI kit lacks
   something, create a module-local component instead.
-- Seeded data is real. Never hard-code counts or rows; query the DB. The demo date
-  is December 2026 and data is relative to the current date.
+- Data comes from the database. Never hard-code counts or rows; query the DB. The
+  workspace starts clean with one administrator and no sample people or
+  transactions.
 - Website: FreelancersBix — warm, editorial, calm. INR currency, Asia/Kolkata
   timezone, remote-first team across India (Chandigarh, Mohali, Bengaluru, Pune,
   Kochi and other Indian cities).
@@ -114,11 +115,11 @@ missing (report it instead).
 
 ## Seeded data facts
 
-- 25 employees across 5 departments, 2 HR admins, employee logins for all.
-- Attendance exists for ~60 days with today's records. Today's employee record for
-  Marcus Chen has clock-in and no clock-out.
-- Leave: 12 pending requests, WFH: 7 pending, expenses: 9–10 pending (~₹1.86L),
-  support: 5 open/in-progress tickets.
-- Payroll runs: Sep + Oct 2026 paid, November 2026 in_review, December 2026 draft.
-- Hiring: several open jobs, candidates across stages, interviews scheduled.
-- Onboarding: scheduled/in_progress checklists with JSON task arrays.
+- One administrator: `info@freelancersbix.com` (HR Admin).
+- Eight departments: the seven FreelancersBix service lines plus People &
+  Operations.
+- Configuration only: shifts, leave types and salary structures. No sample
+  employees, attendance, leave requests, payroll runs, candidates, expenses or
+  support tickets.
+- Use the empty states as the starting point and create real records through the
+  app.

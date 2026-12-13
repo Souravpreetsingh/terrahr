@@ -23,40 +23,45 @@ DATABASE_URL=postgresql://…        # Neon pooled connection
 AUTH_SECRET=…                      # HMAC signing secret
 ```
 
-## Demo accounts
+## Administrator account
 
-Every seeded employee can sign in with the password **`Bix@2020`**.
+The database starts with one administrator and no sample employees or transactions.
 
-| Role | Email |
-| --- | --- |
-| HR Admin | `simran.kaur@freelancersbix.com` |
-| Employee | `harpreet.singh@freelancersbix.com` |
+| Role | Email | Temporary password |
+| --- | --- | --- |
+| HR Admin | `info@freelancersbix.com` | `Fbx@2026!` |
+
+Run the seed with `ADMIN_PASSWORD` set to choose a different password:
+
+```bash
+ADMIN_PASSWORD='your-strong-password' node --env-file=.env.local scripts/seed.mjs
+```
+
+Then add real employees from **Employees → Add employee**.
 
 ## Organisation model
 
-The seed is modelled on the public FreelancersBix website, not invented product
-data:
+The workspace is configured from the public FreelancersBix website, not invented
+product data:
 
 - **Eight departments** — the seven service lines (Foreign Accounting, Business
   Research, Startup Support, Data & Analysis, Writing & Editing, Academic
   Research, Admin & Digital) plus People & Operations.
-- **A 25-person remote team** across India, with `@freelancersbix.com` work
-  emails, leads per service line, and open roles taken from the careers page.
+- **Remote-first configuration** — "Remote, IN" defaults, client-cover shifts,
+  and leave policies for a team working from anywhere in India.
 - **The delivery model from the site** — every job has a written scope and a
   second person who checks it before delivery. This appears in onboarding tasks
   and in the support/review workflows.
-- **Clients worldwide** — attendance shifts include a client-cover window, and
-  expenses cover research travel, reference databases and home-office equipment
-  rather than office-only perks.
 
-All names, salaries and personal details are still sample data. Replace individual
-records in the app, or edit `scripts/seed.mjs` before reseeding.
+Only the organisation structure is seeded. Employees, attendance, leave
+requests, payroll runs, candidates, expenses and support tickets start empty and
+are created by your team.
 
 ## Product areas
 
-The root route (`/`) opens the sign-in page. Choose an HR administrator or
-employee account; successful sign-in routes each role to its own workspace.
-The former `/welcome` route redirects to sign-in for compatibility.
+The root route (`/`) opens the sign-in page. Successful sign-in routes each role
+to its own workspace. The former `/welcome` route redirects to sign-in for
+compatibility.
 
 HR administrator:
 
@@ -96,7 +101,7 @@ src/lib/auth.ts             Session-backed auth helpers
 src/lib/session.ts          HMAC-signed cookie sessions
 src/lib/actions             Server actions per module
 scripts/schema.sql          Applied DDL
-scripts/seed.mjs            FreelancersBix organisation data
+scripts/seed.mjs            Clean organisation setup (no sample people)
 ```
 
 Authentication uses scrypt password hashing and a signed, http-only session
@@ -111,12 +116,16 @@ the not-found page.
 
 ### Database reset
 
-Destructive — replaces all demo data with the FreelancersBix organisation:
+Destructive — recreates the schema and loads the clean FreelancersBix
+configuration with one administrator:
 
 ```bash
 node --env-file=.env.local scripts/db-setup.mjs
 node --env-file=.env.local scripts/seed.mjs
 ```
+
+This removes every employee record and every attendance, leave, payroll,
+hiring, expense and support record.
 
 ## Deployment
 
