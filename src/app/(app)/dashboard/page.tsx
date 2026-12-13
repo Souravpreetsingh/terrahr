@@ -517,7 +517,7 @@ export default async function HrDashboardPage() {
                             {person.firstName} {person.lastName}
                           </span>
                           <span className="block text-[11px] text-on-surface-variant">
-                            {person.department ?? "People & Culture"}
+                            {person.department ?? "People & Operations"}
                           </span>
                         </span>
                       </div>
@@ -538,7 +538,7 @@ export default async function HrDashboardPage() {
       </div>
 
       <p className="text-center text-[11px] text-on-surface-variant">
-        TerraHR · Updated {relativeTime(new Date())} · Signed in as {user.name}
+        FreelancersBix · Updated {relativeTime(new Date())} · Signed in as {user.name}
       </p>
     </div>
   );

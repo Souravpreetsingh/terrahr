@@ -349,7 +349,7 @@ export default async function EmployeeDashboardPage() {
       <PageHeader
         eyebrow={formatDateLong(today)}
         title={`${greeting()}, ${user.firstName}`}
-        description={`${user.jobTitle} · ${user.department ?? "People & Culture"}`}
+        description={`${user.jobTitle} · ${user.department ?? "People & Operations"}`}
         actions={
           <div className="flex flex-wrap gap-2">
             {quickActions.map((action) => (
@@ -649,7 +649,7 @@ export default async function EmployeeDashboardPage() {
               ))}
               {timeline.length === 0 ? (
                 <li className="text-sm text-on-surface-variant">
-                  Your activity will appear here as you use TerraHR.
+                  Your activity will appear here as you use FreelancersBix.
                 </li>
               ) : null}
             </ol>

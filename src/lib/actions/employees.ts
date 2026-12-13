@@ -34,7 +34,7 @@ export async function createEmployeeAction(
   const jobTitle = text(formData, "jobTitle");
   const departmentId = optionalId(formData.get("departmentId"));
   const joinedOn = text(formData, "joinedOn");
-  const password = text(formData, "password") || "Terra@1234";
+  const password = text(formData, "password") || "Bix@2020";
   const role = text(formData, "role") === "hr_admin" ? "hr_admin" : "employee";
 
   const fieldErrors: Record<string, string> = {};
@@ -84,7 +84,7 @@ export async function createEmployeeAction(
         "active",
       joinedOn,
       dateOfBirth: text(formData, "dateOfBirth") || null,
-      location: text(formData, "location") || "Bengaluru, IN",
+      location: text(formData, "location") || "Remote, IN",
       workMode:
         (text(formData, "workMode") as "onsite" | "hybrid" | "remote") || "hybrid",
       bio: text(formData, "bio") || null,
@@ -161,7 +161,7 @@ export async function updateEmployeeAction(
         "active",
       joinedOn,
       dateOfBirth: text(formData, "dateOfBirth") || null,
-      location: text(formData, "location") || "Bengaluru, IN",
+      location: text(formData, "location") || "Remote, IN",
       workMode:
         (text(formData, "workMode") as "onsite" | "hybrid" | "remote") || "hybrid",
       bio: text(formData, "bio") || null,

@@ -24,7 +24,7 @@ export default function NotFound() {
             className="inline-flex h-11 items-center justify-center gap-2 rounded-[12px] bg-primary px-5 text-sm font-semibold text-on-primary hover:bg-on-primary-fixed-variant"
           >
             <Icon name="home" className="!text-[18px]" />
-            Back to TerraHR
+            Back to FreelancersBix
           </Link>
           <Link
             href="/login"

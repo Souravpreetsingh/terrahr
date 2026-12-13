@@ -69,16 +69,16 @@ export function PayslipSheet({ payslip, employee, department, run }: PayslipShee
             </div>
             <div>
               <h1 className="font-headline text-2xl font-bold tracking-tight text-on-surface">
-                TerraHR
+                FreelancersBix
               </h1>
               <p className="mt-0.5 text-sm text-on-surface-variant">
-                42 Residency Road, Ashok Nagar
+                Remote-first team · India
               </p>
               <p className="text-sm text-on-surface-variant">
-                Bengaluru, Karnataka 560025 · India
+                info@freelancersbix.com · +91 98159 22206
               </p>
               <p className="mt-1 text-[11px] font-semibold uppercase tracking-wider text-primary">
-                Bengaluru · Mumbai · Pune · Kochi
+                Accounting · Research · Data · Writing · Academic · Admin
               </p>
             </div>
           </div>
@@ -249,7 +249,7 @@ export function PayslipSheet({ payslip, employee, department, run }: PayslipShee
 
         <footer className="flex flex-col justify-between gap-2 border-t border-outline-variant/30 pt-4 text-xs text-on-surface-variant sm:flex-row sm:items-center">
           <p>This is a computer-generated payslip and does not require a physical signature.</p>
-          <p>Generated via TerraHR · People &amp; Culture</p>
+          <p>Generated via FreelancersBix · People &amp; Operations</p>
         </footer>
       </article>
     </>

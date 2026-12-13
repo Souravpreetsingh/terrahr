@@ -168,7 +168,7 @@ export default async function EmployeeProfilePage(
       ) : null}
       {showUpdated ? (
         <Alert tone="success" title="Profile updated">
-          The latest details are now live across TerraHR.
+          The latest details are now live across FreelancersBix.
         </Alert>
       ) : null}
 

@@ -13,7 +13,7 @@ export default async function NewMySupportTicketPage() {
       <PageHeader
         eyebrow="Support · New ticket"
         title="How can we help?"
-        description="Describe the issue and the right People & Culture teammate will follow up."
+        description="Describe the issue and the right People & Operations teammate will follow up."
         actions={<Link href="/me/support" className={buttonClass("ghost", "md")}>Back to my tickets</Link>}
       />
       <Card className="p-6 sm:p-7">

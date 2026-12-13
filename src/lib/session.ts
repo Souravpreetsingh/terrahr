@@ -2,7 +2,7 @@
  * Stateless signed session tokens. Web Crypto only, so this module is safe to
  * import from the proxy (edge/runtime-agnostic).
  */
-export const SESSION_COOKIE = "terrahr_session";
+export const SESSION_COOKIE = "freelancersbix_session";
 const MAX_AGE_SECONDS = 60 * 60 * 24 * 7;
 
 export type SessionRole = "hr_admin" | "employee";

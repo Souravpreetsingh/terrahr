@@ -45,7 +45,7 @@ export default async function ShiftsPage({ searchParams }: {
           <Field label="Shift name" htmlFor="name" required><Input id="name" name="name" required maxLength={80} placeholder="Standard · 9:30 AM" /></Field>
           <div className="grid grid-cols-2 gap-3"><Field label="Start time" htmlFor="startTime" required><Input id="startTime" name="startTime" type="time" required /></Field><Field label="End time" htmlFor="endTime" required><Input id="endTime" name="endTime" type="time" required /></Field></div>
           <Field label="Working days" htmlFor="days" required><Input id="days" name="days" required defaultValue="Mon – Fri" /></Field>
-          <div className="grid grid-cols-2 gap-3"><Field label="Grace minutes" htmlFor="graceMinutes"><Input id="graceMinutes" name="graceMinutes" type="number" min={0} max={180} defaultValue={15} /></Field><Field label="Location" htmlFor="location"><Input id="location" name="location" placeholder="Bengaluru Studio" /></Field></div>
+          <div className="grid grid-cols-2 gap-3"><Field label="Grace minutes" htmlFor="graceMinutes"><Input id="graceMinutes" name="graceMinutes" type="number" min={0} max={180} defaultValue={15} /></Field><Field label="Location" htmlFor="location"><Input id="location" name="location" placeholder="Remote — India" /></Field></div>
           <Field label="Calendar colour" htmlFor="color"><Input id="color" name="color" type="color" defaultValue="#4a7c59" /></Field>
           <button type="submit" className={buttonClass("primary", "md")}><Icon name="add" className="!text-[18px]" /> Create shift</button>
         </form></CardBody></Card>

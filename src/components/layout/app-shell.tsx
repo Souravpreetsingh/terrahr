@@ -97,10 +97,10 @@ export function AppShell({
               </div>
               <div>
                 <div className="font-headline text-xl font-bold leading-tight text-primary">
-                  TerraHR
+                  FreelancersBix
                 </div>
                 <div className="text-[11px] font-semibold text-on-surface-variant">
-                  {isHr ? "People & Culture" : "Self Service"}
+                  {isHr ? "People & Operations" : "Self Service"}
                 </div>
               </div>
             </Link>
@@ -203,7 +203,7 @@ export function AppShell({
                 <Icon name="menu" />
               </button>
               <span className="font-headline text-lg font-bold text-primary lg:hidden">
-                TerraHR
+                FreelancersBix
               </span>
               {isHr ? (
                 <form action="/employees" className="relative hidden max-w-sm flex-1 sm:block">

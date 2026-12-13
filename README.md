@@ -1,7 +1,11 @@
-# TerraHR
+# FreelancersBix — People & Operations
 
-People & Culture, rooted in warmth. A full-stack HRMS built with Next.js 16,
-React 19, Tailwind CSS v4 and Neon Postgres (Drizzle ORM).
+The HR workspace for **FreelancersBix**, the remote-first team behind
+[freelancersbix.com](https://freelancersbix.com): bookkeeping, business research,
+startup support, data and analysis, writing, academic research, and admin support
+for clients worldwide. Working since 2020, incorporated in 2022, based in India.
+
+Built with Next.js 16, React 19, Tailwind CSS v4 and Neon Postgres (Drizzle ORM).
 
 ## Run locally
 
@@ -21,12 +25,32 @@ AUTH_SECRET=…                      # HMAC signing secret
 
 ## Demo accounts
 
-Every seeded employee can sign in with the password **`Terra@1234`**.
+Every seeded employee can sign in with the password **`Bix@2020`**.
 
 | Role | Email |
 | --- | --- |
-| HR Admin | `elena.vance@terrahr.io` |
-| Employee | `marcus.chen@terrahr.io` |
+| HR Admin | `simran.kaur@freelancersbix.com` |
+| Employee | `harpreet.singh@freelancersbix.com` |
+
+## Organisation model
+
+The seed is modelled on the public FreelancersBix website, not invented product
+data:
+
+- **Eight departments** — the seven service lines (Foreign Accounting, Business
+  Research, Startup Support, Data & Analysis, Writing & Editing, Academic
+  Research, Admin & Digital) plus People & Operations.
+- **A 25-person remote team** across India, with `@freelancersbix.com` work
+  emails, leads per service line, and open roles taken from the careers page.
+- **The delivery model from the site** — every job has a written scope and a
+  second person who checks it before delivery. This appears in onboarding tasks
+  and in the support/review workflows.
+- **Clients worldwide** — attendance shifts include a client-cover window, and
+  expenses cover research travel, reference databases and home-office equipment
+  rather than office-only perks.
+
+All names, salaries and personal details are still sample data. Replace individual
+records in the app, or edit `scripts/seed.mjs` before reseeding.
 
 ## Product areas
 
@@ -65,14 +89,14 @@ Employee self-service (`/me/*`):
 src/app/(auth)/login        Sign in
 src/app/(app)               Authenticated shell + all product routes
 src/app/(app)/me            Employee self-service
-src/components/ui           Terra UI kit
+src/components/ui           UI kit
 src/components/layout       Sidebar, topbar, navigation
 src/db/schema.ts            Drizzle schema (23 tables)
 src/lib/auth.ts             Session-backed auth helpers
 src/lib/session.ts          HMAC-signed cookie sessions
 src/lib/actions             Server actions per module
 scripts/schema.sql          Applied DDL
-scripts/seed.mjs            Rich demo data
+scripts/seed.mjs            FreelancersBix organisation data
 ```
 
 Authentication uses scrypt password hashing and a signed, http-only session
@@ -87,12 +111,23 @@ the not-found page.
 
 ### Database reset
 
-Destructive — replaces all demo data:
+Destructive — replaces all demo data with the FreelancersBix organisation:
 
 ```bash
 node --env-file=.env.local scripts/db-setup.mjs
 node --env-file=.env.local scripts/seed.mjs
 ```
+
+## Deployment
+
+The app deploys to Cloudflare Workers via OpenNext:
+
+```bash
+npm run cf:build
+npm run cf:deploy
+```
+
+See `DEPLOYMENT.md` for Worker configuration, secrets and the live URL.
 
 ## Verification
 

@@ -105,7 +105,7 @@ page.on("pageerror", (error) => consoleErrors.push(`pageerror: ${error.message}`
 async function login(email, expectedPath) {
   await page.goto(`${BASE}/login`, { waitUntil: "networkidle" });
   await page.fill('input[name="email"]', email);
-  await page.fill('input[name="password"]', "Terra@1234");
+  await page.fill('input[name="password"]', "Bix@2020");
   await page.click('button[type="submit"]');
   try {
     await page.waitForURL((url) => url.pathname === expectedPath, { timeout: 15000 });
@@ -231,7 +231,7 @@ if (
   }
   await employeeAccount.click();
   if (
-    (await page.locator('input[name="email"]').inputValue()) !== "marcus.chen@terrahr.io" ||
+    (await page.locator('input[name="email"]').inputValue()) !== "harpreet.singh@freelancersbix.com" ||
     (await employeeAccount.getAttribute("aria-pressed")) !== "true"
   ) {
     loginFlowFailures.push({ route: "/login", issue: "Employee account selection did not update the form" });
@@ -250,7 +250,7 @@ if (
   }
 }
 await context.clearCookies();
-const hrLoginFailure = await login("elena.vance@terrahr.io", "/dashboard");
+const hrLoginFailure = await login("simran.kaur@freelancersbix.com", "/dashboard");
 if (hrLoginFailure) loginFailures.push(hrLoginFailure);
 entryFailures.push(...(await verifyEntryRedirectForSignedInUser("HR admin", "/dashboard")));
 const hrFailures = await audit("HR", hrRoutes);
@@ -344,7 +344,7 @@ for (const [route, title] of [
 }
 
 await context.clearCookies();
-const employeeLoginFailure = await login("marcus.chen@terrahr.io", "/me/dashboard");
+const employeeLoginFailure = await login("harpreet.singh@freelancersbix.com", "/me/dashboard");
 if (employeeLoginFailure) loginFailures.push(employeeLoginFailure);
 entryFailures.push(...(await verifyEntryRedirectForSignedInUser("employee", "/me/dashboard")));
 const meFailures = await audit("ME", meRoutes);

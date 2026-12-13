@@ -1,104 +1,106 @@
-# Deploying TerraHR to Cloudflare Pages
+# Deploying FreelancersBix HR to Cloudflare Workers
 
-This guide outlines the step-by-step process for deploying the **TerraHR** application to **Cloudflare Pages**.
+The app deploys as a Cloudflare Worker using
+[`@opennextjs/cloudflare`](https://opennext.js.org/cloudflare). The Worker is
+named **`terrahr`** and is live at:
+
+**https://terrahr.databasefreelancers01.workers.dev**
+
+`@cloudflare/next-on-pages` (Pages) is not used: it is not compatible with
+Next.js 16 and fails on Windows. OpenNext builds a standard Workers script plus
+static assets.
 
 ---
 
 ## Prerequisites
 
-1. A **Cloudflare Account** ([Sign up here](https://dash.cloudflare.com/sign-up)).
-2. A **Neon Postgres Database** instance (with your `DATABASE_URL`).
-3. **Node.js** (v18 or higher) and `npm` installed locally.
-4. Your project pushed to a Git provider (**GitHub** or **GitLab**).
+1. A Cloudflare account with Workers enabled.
+2. A Neon Postgres database (`DATABASE_URL`).
+3. Node.js 20+ and `npm`.
+4. `wrangler` authenticated (`npx wrangler login`) or `CLOUDFLARE_API_TOKEN`
+   set in the environment.
 
 ---
 
-## Option 1: Deploy via Cloudflare Dashboard (Recommended for Git Workflows)
+## Configuration
 
-### Step 1: Push Code to GitHub / GitLab
-Make sure all your latest code (including `wrangler.toml` and updated `package.json`) is committed and pushed to a remote repository.
+`wrangler.toml` points the Worker at the OpenNext output:
 
-### Step 2: Create a Cloudflare Pages Project
-1. Log in to the [Cloudflare Dashboard](https://dash.cloudflare.com/).
-2. In the sidebar, navigate to **Workers & Pages** > **Create application**.
-3. Select the **Pages** tab and click **Connect to Git**.
-4. Choose your GitHub/GitLab account and select the **`terrahr`** repository.
-5. Click **Begin setup**.
+```toml
+name = "terrahr"
+main = ".open-next/worker.js"
+compatibility_date = "2024-12-30"
+compatibility_flags = ["nodejs_compat"]
 
-### Step 3: Configure Build Settings
-Set the following build configuration:
+[assets]
+directory = ".open-next/assets"
+binding = "ASSETS"
+```
 
-- **Project name**: `terrahr` (or your preferred name)
-- **Production branch**: `main` (or `master`)
-- **Framework preset**: `Next.js (Static HTML Export)` or `None`
-- **Build command**: `npm run cf:build`
-- **Build output directory**: `.vercel/output/static`
-
-### Step 4: Add Environment Variables
-Before clicking deploy, expand **Environment variables (advanced)** and add:
-
-| Variable Name | Value | Description |
-|---|---|---|
-| `DATABASE_URL` | `postgresql://...` | Your Neon database connection URL |
-| `AUTH_SECRET` | `your-secure-random-secret` | 32+ character secret key for session HMAC |
-| `NODE_VERSION` | `20.10.0` | Recommended Node runtime version for builds |
-
-> ⚠️ **Important**: In Cloudflare Pages Settings > **Functions** > **Compatibility flags**, ensure `nodejs_compat` flag is added if not present.
-
-### Step 5: Save and Deploy
-Click **Save and Deploy**. Cloudflare Pages will fetch your code, run `npm run cf:build`, and deploy your application.
+`open-next.config.ts` holds the OpenNext Cloudflare settings.
 
 ---
 
-## Option 2: Deploy via Command Line (Wrangler CLI)
+## Deploy from the command line
 
-If you prefer deploying directly from your local terminal:
-
-### Step 1: Install Dependencies
 ```bash
 cd terrahr
 npm install
+npm run cf:build     # opennextjs-cloudflare build
+npm run cf:deploy    # build + wrangler deploy
 ```
 
-### Step 2: Login to Cloudflare CLI
+`cf:preview` builds and runs the Worker locally with `wrangler dev`.
+
+### Set production secrets
+
+Secrets are stored on the Worker, not in the repo:
+
 ```bash
-npx wrangler login
+npx wrangler secret put DATABASE_URL
+npx wrangler secret put AUTH_SECRET
 ```
 
-### Step 3: Build & Deploy
-```bash
-# Build the Cloudflare Pages output
-npm run cf:build
-
-# Deploy to Cloudflare Pages
-npx wrangler pages deploy .vercel/output --project-name terrahr
-```
-
-### Step 4: Set Production Secrets via CLI
-```bash
-npx wrangler pages secret put DATABASE_URL --project-name terrahr
-npx wrangler pages secret put AUTH_SECRET --project-name terrahr
-```
+Use the values from the Neon console and a long random `AUTH_SECRET`.
 
 ---
 
-## Database Migration & Setup
+## Database setup
 
-Before your app works on production:
+Run these against the same Neon database the Worker uses:
 
-1. Ensure your Neon database tables are created:
-   ```bash
-   npm run db:setup
-   ```
-2. (Optional) Seed demo data into your production database:
-   ```bash
-   npm run db:seed
-   ```
+```bash
+npm run db:setup     # apply schema
+npm run db:seed      # load the FreelancersBix organisation
+```
+
+Both are destructive/reseeding operations — see `README.md` before running them
+on production.
 
 ---
 
-## Verification & Troubleshooting
+## Verification
 
-- **Database Connection Issues**: Verify that `DATABASE_URL` is correct and includes `sslmode=require`.
-- **Authentication / Cookie Issues**: Ensure `AUTH_SECRET` is defined in Cloudflare environment variables.
-- **Node.js API Support**: Cloudflare supports Node.js primitives via `nodejs_compat`. Ensure this flag is active under **Settings > Functions > Compatibility flags**.
+```bash
+curl -I https://terrahr.databasefreelancers01.workers.dev/login
+```
+
+Expected: `200` for `/login`; `/` redirects to `/login`; protected routes redirect
+to `/login?next=…` when signed out.
+
+Sign in with a seeded account (see `README.md`). If sign-in fails after a
+redeploy, confirm `DATABASE_URL` and `AUTH_SECRET` are present on the Worker and
+that the seed was run against that database.
+
+---
+
+## Troubleshooting
+
+- **`nodejs_compat` errors** — keep the flag in `wrangler.toml`; the Neon driver
+  needs Node primitives.
+- **Database connection errors** — `DATABASE_URL` must include `sslmode=require`
+  and point at a pooled Neon connection.
+- **Session resets after deploy** — changing `AUTH_SECRET` invalidates existing
+  cookies. Sign in again.
+- **Stale assets** — re-run `npm run cf:deploy`; the build copies `.open-next/assets`
+  into the Worker output.

@@ -62,7 +62,7 @@ export function EmployeeForm({
   defaults = {},
   submitLabel = "Create employee",
   cancelHref,
-  passwordHint = "The employee can sign in immediately. Leave blank to use Terra@1234.",
+  passwordHint = "The employee can sign in immediately. Leave blank to use Bix@2020.",
 }: {
   action: (state: EmployeeFormState, formData: FormData) => Promise<EmployeeFormState>;
   departments: { id: number; name: string }[];
@@ -95,23 +95,23 @@ export function EmployeeForm({
               <Input id="lastName" name="lastName" defaultValue={defaults.lastName} placeholder="Khan" />
             </Field>
             <Field label="Work email" htmlFor="email" required error={state.fieldErrors?.email}>
-              <Input id="email" name="email" type="email" defaultValue={defaults.email} placeholder="aisha.khan@terrahr.io" />
+              <Input id="email" name="email" type="email" defaultValue={defaults.email} placeholder="aisha.khan@freelancersbix.com" />
             </Field>
             <Field label="Phone" htmlFor="phone">
-              <Input id="phone" name="phone" defaultValue={defaults.phone ?? ""} placeholder="+91 98450 11000" />
+              <Input id="phone" name="phone" defaultValue={defaults.phone ?? ""} placeholder="+91 98159 22200" />
             </Field>
             <Field label="Date of birth" htmlFor="dateOfBirth">
               <Input id="dateOfBirth" name="dateOfBirth" type="date" defaultValue={defaults.dateOfBirth ?? ""} />
             </Field>
             <Field label="Base location" htmlFor="location">
-              <Input id="location" name="location" defaultValue={defaults.location ?? "Bengaluru, IN"} />
+              <Input id="location" name="location" defaultValue={defaults.location ?? "Remote, IN"} />
             </Field>
           </FormGrid>
         </FormSection>
       </section>
 
       <section className="rounded-lg border border-outline-variant/20 bg-surface-container-lowest p-6 soft-shadow">
-        <FormSection title="Employment" description="Role, team and how this person works with the studio.">
+        <FormSection title="Employment" description="Role, team and how this person works with the team.">
           <FormGrid>
             <Field label="Job title" htmlFor="jobTitle" required error={state.fieldErrors?.jobTitle}>
               <Input id="jobTitle" name="jobTitle" defaultValue={defaults.jobTitle} placeholder="Product Designer" />
@@ -171,7 +171,7 @@ export function EmployeeForm({
       </section>
 
       <section className="rounded-lg border border-outline-variant/20 bg-surface-container-lowest p-6 soft-shadow">
-        <FormSection title="Profile & account" description="A short bio and the avatar tone used across TerraHR.">
+        <FormSection title="Profile & account" description="A short bio and the avatar tone used across FreelancersBix.">
           <Field label="Bio" htmlFor="bio">
             <Textarea id="bio" name="bio" defaultValue={defaults.bio ?? ""} placeholder="A sentence or two about this person." />
           </Field>

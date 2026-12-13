@@ -194,7 +194,7 @@ export default async function SupportDashboardPage() {
       <PageHeader
         eyebrow="Help · Support"
         title="Support dashboard"
-        description="The People & Culture helpdesk in one view — what is open, what needs a reply, and where the team is spending its attention."
+        description="The People & Operations helpdesk in one view — what is open, what needs a reply, and where the team is spending its attention."
         actions={
           <>
             <Link href="/support/tickets?status=open" className={buttonClass("primary", "md")}>

@@ -49,7 +49,7 @@ export const employees = pgTable(
       .notNull(),
     joinedOn: date("joined_on").notNull(),
     dateOfBirth: date("date_of_birth"),
-    location: text("location").default("Bengaluru, IN"),
+    location: text("location").default("Remote, IN"),
     workMode: text("work_mode", { enum: ["onsite", "hybrid", "remote"] })
       .default("hybrid")
       .notNull(),
@@ -84,7 +84,7 @@ export const shifts = pgTable("shifts", {
   graceMinutes: integer("grace_minutes").default(15).notNull(),
   days: text("days").default("Mon – Fri").notNull(),
   color: text("color").default("#4a7c59").notNull(),
-  location: text("location").default("Bengaluru Studio"),
+  location: text("location").default("Remote — India"),
   assignedCount: integer("assigned_count").default(0).notNull(),
 });
 
@@ -296,7 +296,7 @@ export const jobOpenings = pgTable("job_openings", {
   id: serial("id").primaryKey(),
   title: text("title").notNull(),
   departmentId: integer("department_id").references(() => departments.id),
-  location: text("location").default("Bengaluru, IN").notNull(),
+  location: text("location").default("Remote, IN").notNull(),
   employmentType: text("employment_type").default("full_time").notNull(),
   workMode: text("work_mode").default("hybrid").notNull(),
   description: text("description"),

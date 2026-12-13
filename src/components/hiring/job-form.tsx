@@ -116,8 +116,8 @@ export function JobForm({
               <Input
                 id="location"
                 name="location"
-                defaultValue={defaults.location ?? "Bengaluru, IN"}
-                placeholder="Bengaluru, IN"
+                defaultValue={defaults.location ?? "Remote, IN"}
+                placeholder="Remote, IN"
               />
             </Field>
             <Field label="Employment type" htmlFor="employmentType">

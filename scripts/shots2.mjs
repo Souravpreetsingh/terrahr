@@ -14,19 +14,19 @@ const base = "http://localhost:3000";
 async function login(email) {
   await page.goto(`${base}/login`, { waitUntil: "networkidle" });
   await page.fill('input[name="email"]', email);
-  await page.fill('input[name="password"]', "Terra@1234");
+  await page.fill('input[name="password"]', "Bix@2020");
   await page.click('button[type="submit"]');
   await page.waitForTimeout(2200);
 }
 
-await login("marcus.chen@terrahr.io");
+await login("harpreet.singh@freelancersbix.com");
 await page.goto(`${base}/me/dashboard`, { waitUntil: "networkidle" });
 await page.waitForTimeout(700);
 await page.screenshot({ path: "shots/me-dashboard.png", fullPage: true });
 console.log("me:", page.url());
 
 await context.clearCookies();
-await login("elena.vance@terrahr.io");
+await login("simran.kaur@freelancersbix.com");
 await page.goto(`${base}/dashboard`, { waitUntil: "networkidle" });
 await page.waitForTimeout(700);
 await page.screenshot({ path: "shots/hr-dashboard-2.png", fullPage: true });

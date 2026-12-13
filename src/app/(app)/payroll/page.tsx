@@ -697,7 +697,7 @@ export default async function PayrollDashboardPage() {
             <Card>
               <CardHeader
                 title="Recent payroll activity"
-                subtitle="What People & Culture has changed lately"
+                subtitle="What People & Operations has changed lately"
                 action={
                   <span className="text-xs font-semibold text-on-surface-variant">
                     {activityRows.length} updates

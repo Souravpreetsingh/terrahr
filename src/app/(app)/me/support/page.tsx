@@ -23,7 +23,7 @@ export default async function MySupportPage() {
       <PageHeader
         eyebrow="Self service · Help"
         title="My support tickets"
-        description="Get help from People & Culture and follow your open conversations."
+        description="Get help from People & Operations and follow your open conversations."
         actions={<Link href="/me/support/tickets/new" className={buttonClass("primary", "md")}>Raise a ticket</Link>}
       />
       <Card>

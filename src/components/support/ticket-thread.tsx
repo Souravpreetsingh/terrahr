@@ -58,7 +58,7 @@ function MessageBubble({
             {author.firstName} {author.lastName}
           </span>
           <Badge tone={isHr ? "success" : "neutral"}>
-            {label ?? (isHr ? "People & Culture" : "Employee")}
+            {label ?? (isHr ? "People & Operations" : "Employee")}
           </Badge>
           <span className="text-[10px] text-on-surface-variant">
             {formatDateTime(createdAt)}

@@ -78,10 +78,10 @@ export function InterviewForm({
         : "Google Meet / Zoom";
   const locationPlaceholder =
     type === "onsite"
-      ? "Bengaluru Studio · Room Neem"
+      ? "Google Meet · Remote"
       : type === "phone"
-        ? "+91 98450 11000"
-        : "https://meet.terrahr.com/…";
+        ? "+91 98159 22206"
+        : "https://meet.google.com/…";
 
   return (
     <form action={formAction} className="space-y-5">

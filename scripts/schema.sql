@@ -1,4 +1,4 @@
--- TerraHR schema (idempotent reset)
+-- FreelancersBix HR schema (idempotent reset)
 DROP TABLE IF EXISTS ticket_messages, support_tickets, activities, expense_claims,
   onboarding, interviews, candidates, job_openings, payslips, payroll_runs,
   employee_salaries, salary_components, salary_structures, wfh_requests, leave_requests,
@@ -28,7 +28,7 @@ CREATE TABLE employees (
   status text NOT NULL DEFAULT 'active' CHECK (status IN ('active','probation','on_leave','terminated')),
   joined_on date NOT NULL,
   date_of_birth date,
-  location text DEFAULT 'Bengaluru, IN',
+  location text DEFAULT 'Remote, IN',
   work_mode text NOT NULL DEFAULT 'hybrid' CHECK (work_mode IN ('onsite','hybrid','remote')),
   bio text,
   avatar_color text NOT NULL DEFAULT '#4a7c59',
@@ -53,7 +53,7 @@ CREATE TABLE shifts (
   grace_minutes integer NOT NULL DEFAULT 15,
   days text NOT NULL DEFAULT 'Mon – Fri',
   color text NOT NULL DEFAULT '#4a7c59',
-  location text DEFAULT 'Bengaluru Studio',
+  location text DEFAULT 'Remote — India',
   assigned_count integer NOT NULL DEFAULT 0
 );
 
@@ -193,7 +193,7 @@ CREATE TABLE job_openings (
   id serial PRIMARY KEY,
   title text NOT NULL,
   department_id integer REFERENCES departments(id),
-  location text NOT NULL DEFAULT 'Bengaluru, IN',
+  location text NOT NULL DEFAULT 'Remote, IN',
   employment_type text NOT NULL DEFAULT 'full_time',
   work_mode text NOT NULL DEFAULT 'hybrid',
   description text,

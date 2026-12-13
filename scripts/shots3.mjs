@@ -8,8 +8,8 @@ page.on("pageerror", (e) => errors.push(`pageerror: ${e.message}`));
 const base = "http://localhost:3000";
 
 await page.goto(`${base}/login`, { waitUntil: "networkidle" });
-await page.fill('input[name="email"]', "marcus.chen@terrahr.io");
-await page.fill('input[name="password"]', "Terra@1234");
+await page.fill('input[name="email"]', "harpreet.singh@freelancersbix.com");
+await page.fill('input[name="password"]', "Bix@2020");
 await page.click('button[type="submit"]');
 await page.waitForURL("**/me/dashboard", { timeout: 30000 });
 await page.waitForTimeout(1200);

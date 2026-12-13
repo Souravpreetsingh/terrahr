@@ -1,4 +1,4 @@
-# TerraHR module build guide
+# FreelancersBix module build guide
 
 Internal guide for parallel module work. Read this before writing code, then read
 `src/app/(app)/employees/page.tsx`, `src/app/(app)/employees/[id]/page.tsx`,
@@ -19,8 +19,9 @@ Internal guide for parallel module work. Read this before writing code, then rea
   something, create a module-local component instead.
 - Seeded data is real. Never hard-code counts or rows; query the DB. The demo date
   is December 2026 and data is relative to the current date.
-- Website: TerraHR — warm, editorial, calm. INR currency, Asia/Kolkata timezone,
-  Indian locations (Bengaluru, Mumbai, Pune, Kochi).
+- Website: FreelancersBix — warm, editorial, calm. INR currency, Asia/Kolkata
+  timezone, remote-first team across India (Chandigarh, Mohali, Bengaluru, Pune,
+  Kochi and other Indian cities).
 
 ## Next.js 16 rules (breaking changes)
 

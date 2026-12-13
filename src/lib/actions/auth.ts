@@ -47,7 +47,7 @@ export async function loginAction(
     return { error: "That email and password combination doesn't match our records." };
   }
   if (row.status === "terminated") {
-    return { error: "This account is no longer active. Contact People & Culture." };
+    return { error: "This account is no longer active. Contact People & Operations." };
   }
 
   const token = await createSessionToken({

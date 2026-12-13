@@ -148,7 +148,7 @@ export default async function ExpenseClaimDetailPage(props: {
   } else if (claim.status === "pending") {
     timeline.push({
       label: "Awaiting review",
-      copy: "A People & Culture administrator needs to record a decision.",
+      copy: "A People & Operations administrator needs to record a decision.",
       state: "current",
       icon: "hourglass_top",
     });

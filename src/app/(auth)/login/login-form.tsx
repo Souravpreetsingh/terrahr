@@ -9,15 +9,15 @@ import { Icon } from "@/components/ui/icon";
 const demoAccounts = [
   {
     label: "HR Admin",
-    name: "Elena Vance",
-    email: "elena.vance@terrahr.io",
-    color: "#4a7c59",
+    name: "Simran Kaur",
+    email: "simran.kaur@freelancersbix.com",
+    color: "#2f5d46",
   },
   {
     label: "Employee",
-    name: "Marcus Chen",
-    email: "marcus.chen@terrahr.io",
-    color: "#3f6f5f",
+    name: "Harpreet Singh",
+    email: "harpreet.singh@freelancersbix.com",
+    color: "#4a7c59",
   },
 ];
 
@@ -41,8 +41,8 @@ function SubmitButton() {
 
 export function LoginForm({ next }: { next?: string }) {
   const [state, formAction] = useActionState<LoginState, FormData>(loginAction, {});
-  const [email, setEmail] = useState("elena.vance@terrahr.io");
-  const [password, setPassword] = useState("Terra@1234");
+  const [email, setEmail] = useState("simran.kaur@freelancersbix.com");
+  const [password, setPassword] = useState("Bix@2020");
   const [selectedAccount, setSelectedAccount] = useState<string | null>(
     demoAccounts[0].email,
   );
@@ -56,10 +56,10 @@ export function LoginForm({ next }: { next?: string }) {
         </div>
         <div>
           <div className="font-headline text-xl font-bold leading-tight text-primary">
-            TerraHR
+            FreelancersBix
           </div>
           <div className="text-[11px] font-semibold text-on-surface-variant">
-            People &amp; Culture
+            People &amp; Operations
           </div>
         </div>
       </div>
@@ -70,7 +70,7 @@ export function LoginForm({ next }: { next?: string }) {
         </span>
         <h2 className="font-headline text-3xl font-bold text-on-surface">Welcome back</h2>
         <p className="mt-1.5 text-sm text-on-surface-variant">
-          Sign in to your TerraHR account to continue.
+          Sign in to your FreelancersBix account to continue.
         </p>
       </div>
 
@@ -100,7 +100,7 @@ export function LoginForm({ next }: { next?: string }) {
                 onClick={() => {
                   setSelectedAccount(account.email);
                   setEmail(account.email);
-                  setPassword("Terra@1234");
+                  setPassword("Bix@2020");
                 }}
                 className={`flex items-center gap-2.5 rounded-[12px] border px-3.5 py-2.5 text-left transition-all active:scale-[0.99] ${
                   selected
@@ -207,7 +207,7 @@ export function LoginForm({ next }: { next?: string }) {
             <span className="text-sm text-on-surface-variant">Remember me</span>
           </label>
           <Link
-            href="mailto:people@terrahr.io?subject=Password%20reset"
+            href="mailto:people@freelancersbix.com?subject=Password%20reset"
             className="text-sm font-semibold text-primary hover:text-on-primary-fixed-variant"
           >
             Forgot password?
@@ -220,7 +220,7 @@ export function LoginForm({ next }: { next?: string }) {
       <p className="mt-5 text-center text-[11px] leading-relaxed text-on-surface-variant">
         Demo password for every seeded account:{" "}
         <span className="rounded bg-surface-container px-1.5 py-0.5 font-bold text-on-surface">
-          Terra@1234
+          Bix@2020
         </span>
       </p>
     </div>

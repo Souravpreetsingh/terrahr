@@ -186,7 +186,7 @@ export function ExpenseForm({
           <section className="rounded-lg border border-outline-variant/20 bg-surface-container-lowest p-6 soft-shadow">
             <FormSection
               title="Context & receipt"
-              description="A little detail helps People & Culture review the claim quickly."
+              description="A little detail helps People & Operations review the claim quickly."
             >
               <Field
                 label="Description"

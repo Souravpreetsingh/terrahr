@@ -157,7 +157,7 @@ export function TicketForm({
                 {
                   icon: "inbox",
                   title: "Triage",
-                  copy: "The ticket lands in the People & Culture queue with your chosen priority.",
+                  copy: "The ticket lands in the People & Operations queue with your chosen priority.",
                 },
                 {
                   icon: "forum",

@@ -18,11 +18,11 @@ const nunito = Nunito_Sans({
 
 export const metadata: Metadata = {
   title: {
-    default: "TerraHR — People & Culture",
-    template: "%s · TerraHR",
+    default: "FreelancersBix — People & Operations",
+    template: "%s · FreelancersBix",
   },
   description:
-    "A calm, grounded workspace for people operations — attendance, leave, payroll, hiring and everyday HR care.",
+    "The people workspace for FreelancersBix — accounting, research, data, writing and admin support delivered by one accountable team.",
 };
 
 export const viewport: Viewport = {
