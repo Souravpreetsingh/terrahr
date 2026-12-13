@@ -16,6 +16,8 @@ import {
   wfhRequests,
 } from "@/db/schema";
 import { requireUser } from "@/lib/auth";
+import { loadLiveFeed } from "@/lib/live-feed-data";
+import { LiveFeed } from "@/components/realtime/live-feed";
 import {
   formatDate,
   formatDateLong,
@@ -201,6 +203,8 @@ export default async function EmployeeDashboardPage() {
       .orderBy(desc(payrollRuns.month))
       .limit(1),
   ]);
+
+  const liveFeed = await loadLiveFeed();
 
   const shift = shiftRows[0];
   const todayRecord = todayRows[0];
@@ -656,6 +660,14 @@ export default async function EmployeeDashboardPage() {
           </div>
         </Card>
       </div>
+
+      <LiveFeed
+        initialRows={liveFeed.initialRows}
+        sealedQuery={liveFeed.sealedQuery}
+        realtimeUrl={liveFeed.realtimeUrl}
+        userId={user.userId}
+        userName={user.name}
+      />
     </div>
   );
 }

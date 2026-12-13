@@ -11,11 +11,11 @@ import {
   shiftAssignments,
   shifts,
 } from "@/db/schema";
-import { assertHr, getCurrentUser } from "@/lib/auth";
+import { assertHr, getActiveUser } from "@/lib/auth";
 import { todayISO } from "@/lib/utils";
 
 async function requireEmployeeSession() {
-  const user = await getCurrentUser();
+  const user = await getActiveUser();
   if (!user || user.role !== "employee") throw new Error("Not authorised");
   return user;
 }

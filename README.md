@@ -21,7 +21,14 @@ Environment lives in `.env.local`:
 ```
 DATABASE_URL=postgresql://…        # Neon pooled connection
 AUTH_SECRET=…                      # HMAC signing secret
+NEON_REALTIME_URL=wss://…          # Neon Realtime WebSocket URL
+NEON_REALTIME_SECRET=…             # Neon Realtime shared secret (server only)
 ```
+
+`NEON_REALTIME_URL` and `NEON_REALTIME_SECRET` come from
+`neon env pull --service postgres --service realtime` after Realtime is enabled
+on the branch. Only the URL is ever sent to the browser; the secret stays on the
+server and seals the feed query.
 
 ## Administrator account
 
@@ -38,6 +45,23 @@ ADMIN_PASSWORD='your-strong-password' node --env-file=.env.local scripts/seed.mj
 ```
 
 Then add real employees from **Employees → Add employee**.
+
+## Employee sign-in
+
+Only people HR adds by work email get an account. There is no shared employee
+password and no self-registration.
+
+- When HR adds an employee, the app generates a unique 16-character temporary
+  password and shows it once. Share it privately; it is stored only as a hash.
+- The temporary password can sign in, but it opens **Choose your password** and
+  nothing else. Workspace pages and server actions are gated until the person
+  picks their own password (12+ characters, letters and numbers).
+- Changing a password invalidates every other session for that account.
+- Five failed attempts lock the account for 15 minutes. The message is the same
+  for unknown emails, so the form cannot be used to discover who has an account.
+- Editing an employee's email updates the sign-in email and signs out old
+  sessions. Setting a new temporary password from the profile also forces a
+  change at next sign-in.
 
 ## Organisation model
 
@@ -92,13 +116,17 @@ Employee self-service (`/me/*`):
 
 ```
 src/app/(auth)/login        Sign in
+src/app/(auth)/change-password  First sign-in password change
 src/app/(app)               Authenticated shell + all product routes
 src/app/(app)/me            Employee self-service
+src/app/api/live-updates    Sealed-query renewal for the live feed
+src/components/realtime     Live workspace feed (Neon Realtime)
 src/components/ui           UI kit
 src/components/layout       Sidebar, topbar, navigation
-src/db/schema.ts            Drizzle schema (23 tables)
+src/db/schema.ts            Drizzle schema (24 tables)
 src/lib/auth.ts             Session-backed auth helpers
 src/lib/session.ts          HMAC-signed cookie sessions
+src/lib/realtime.ts         Server-side live query + seal
 src/lib/actions             Server actions per module
 scripts/schema.sql          Applied DDL
 scripts/seed.mjs            Clean organisation setup (no sample people)
@@ -107,6 +135,13 @@ scripts/seed.mjs            Clean organisation setup (no sample people)
 Authentication uses scrypt password hashing and a signed, http-only session
 cookie. `src/proxy.ts` (Next.js 16 proxy) protects every route and routes each
 role to its own workspace.
+
+The dashboard also carries a **Live workspace feed** backed by Neon Realtime.
+The production query is defined and sealed on the server, the browser only
+receives the sealed capability, and writes return `pg_current_xact_id()` so the
+sender's optimistic row is confirmed by `awaitTxId()`. Sealed queries expire
+after about a minute; `src/app/api/live-updates/live-query/route.ts` renews the
+same query without blocking on other server actions.
 
 Employee self-service has dedicated attendance, leave, WFH, payroll, expense,
 and support pages, including request forms, payslip details, and ticket

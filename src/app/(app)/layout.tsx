@@ -47,6 +47,7 @@ const meHrefByType: Record<string, string> = {
 export default async function AppLayout({ children }: LayoutProps<"/">) {
   const user = await getCurrentUser();
   if (!user) redirect("/login");
+  if (user.mustChangePassword) redirect("/change-password");
 
   const recent = await db
     .select({

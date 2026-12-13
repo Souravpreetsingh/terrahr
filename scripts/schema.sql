@@ -1,5 +1,5 @@
 -- FreelancersBix HR schema (idempotent reset)
-DROP TABLE IF EXISTS ticket_messages, support_tickets, activities, expense_claims,
+DROP TABLE IF EXISTS live_updates, ticket_messages, support_tickets, activities, expense_claims,
   onboarding, interviews, candidates, job_openings, payslips, payroll_runs,
   employee_salaries, salary_components, salary_structures, wfh_requests, leave_requests,
   leave_balances, leave_types, attendance, shift_assignments, shifts, users, employees,
@@ -41,6 +41,11 @@ CREATE TABLE users (
   employee_id integer NOT NULL UNIQUE REFERENCES employees(id) ON DELETE CASCADE,
   email text NOT NULL UNIQUE,
   password_hash text NOT NULL,
+  must_change_password boolean NOT NULL DEFAULT false,
+  token_version integer NOT NULL DEFAULT 0,
+  failed_login_attempts integer NOT NULL DEFAULT 0,
+  locked_until timestamptz,
+  password_changed_at timestamptz,
   last_login_at timestamptz,
   created_at timestamptz NOT NULL DEFAULT now()
 );
@@ -293,6 +298,16 @@ CREATE TABLE activities (
   message text NOT NULL,
   created_at timestamptz NOT NULL DEFAULT now()
 );
+
+-- Live workspace feed. A primary key gives Realtime a stable replica identity.
+CREATE TABLE live_updates (
+  id uuid PRIMARY KEY,
+  employee_id integer REFERENCES employees(id) ON DELETE SET NULL,
+  author_name text NOT NULL,
+  body text NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX live_updates_created_at_idx ON live_updates(created_at);
 
 -- keep serial sequences in sync after explicit-id seeding
 SELECT setval(pg_get_serial_sequence('departments','id'), 1, false);

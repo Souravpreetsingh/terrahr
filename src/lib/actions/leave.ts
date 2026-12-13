@@ -11,7 +11,7 @@ import {
   leaveRequests,
   leaveTypes,
 } from "@/db/schema";
-import { assertHr, getCurrentUser } from "@/lib/auth";
+import { assertHr, getActiveUser } from "@/lib/auth";
 import { daysBetweenISO, parseNumber, todayISO } from "@/lib/utils";
 
 export type LeaveFormState = {
@@ -85,7 +85,7 @@ export async function applyLeaveAction(
   _state: LeaveFormState,
   formData: FormData,
 ): Promise<LeaveFormState> {
-  const user = await getCurrentUser();
+  const user = await getActiveUser();
   if (!user) {
     return { error: "Your session has expired. Please sign in again." };
   }
@@ -227,7 +227,7 @@ export async function applyLeaveAction(
 }
 
 export async function cancelLeaveAction(id: number) {
-  const user = await getCurrentUser();
+  const user = await getActiveUser();
   if (!user) throw new Error("Not authorised");
 
   const rows = await db

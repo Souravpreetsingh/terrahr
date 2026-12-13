@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { StudioIllustration } from "@/components/brand/studio-illustration";
 import { Icon } from "@/components/ui/icon";
+import { getCurrentUser } from "@/lib/auth";
+import { homeForRole } from "@/lib/session";
 import { LoginForm } from "./login-form";
 
 export const metadata: Metadata = {
@@ -12,6 +15,12 @@ export const metadata: Metadata = {
 export default async function LoginPage(props: PageProps<"/login">) {
   const params = await props.searchParams;
   const next = typeof params.next === "string" ? params.next : undefined;
+
+  // Only a session that still matches the database skips the form.
+  const user = await getCurrentUser();
+  if (user) {
+    redirect(user.mustChangePassword ? "/change-password" : homeForRole(user.role));
+  }
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-background p-4 sm:p-6 lg:p-10">

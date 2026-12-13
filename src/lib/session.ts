@@ -10,6 +10,7 @@ export type SessionRole = "hr_admin" | "employee";
 export type SessionPayload = {
   uid: number;
   role: SessionRole;
+  ver: number;
   exp: number;
 };
 
@@ -51,6 +52,8 @@ export async function createSessionToken(
   const body: SessionPayload = {
     uid: payload.uid,
     role: payload.role,
+    // Sessions issued before token versioning are treated as version 0.
+    ver: payload.ver ?? 0,
     exp: payload.exp ?? Math.floor(Date.now() / 1000) + MAX_AGE_SECONDS,
   };
   const encoded = toBase64Url(encoder.encode(JSON.stringify(body)));
@@ -87,6 +90,7 @@ export async function verifySessionToken(
     ) {
       return null;
     }
+    if (typeof payload.ver !== "number") payload.ver = 0;
     return payload;
   } catch {
     return null;

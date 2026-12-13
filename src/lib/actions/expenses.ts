@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { activities, expenseClaims, employees } from "@/db/schema";
-import { assertHr, getCurrentUser } from "@/lib/auth";
+import { assertHr, getActiveUser } from "@/lib/auth";
 import { formatINR, todayISO } from "@/lib/utils";
 import { EXPENSE_CATEGORY_VALUES } from "@/components/expenses/expense-constants";
 
@@ -58,7 +58,7 @@ export async function submitExpenseAction(
   _state: ExpenseFormState,
   formData: FormData,
 ): Promise<ExpenseFormState> {
-  const user = await getCurrentUser();
+  const user = await getActiveUser();
   if (!user) throw new Error("Not authorised");
 
   const title = text(formData, "title");
@@ -248,7 +248,7 @@ export async function reimburseExpenseAction(formData: FormData) {
 }
 
 export async function withdrawExpenseAction(formData: FormData) {
-  const user = await getCurrentUser();
+  const user = await getActiveUser();
   if (!user) throw new Error("Not authorised");
 
   const claimId = Number(formData.get("claimId"));

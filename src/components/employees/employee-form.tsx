@@ -62,7 +62,7 @@ export function EmployeeForm({
   defaults = {},
   submitLabel = "Create employee",
   cancelHref,
-  passwordHint = "The employee can sign in immediately. Leave blank to use the temporary password Fbx@2026!.",
+  passwordHint = "Leave blank to generate a unique temporary password. The employee must change it on first sign-in.",
 }: {
   action: (state: EmployeeFormState, formData: FormData) => Promise<EmployeeFormState>;
   departments: { id: number; name: string }[];
@@ -74,10 +74,52 @@ export function EmployeeForm({
 }) {
   const [state, formAction] = useActionState<EmployeeFormState, FormData>(action, {});
   const [color, setColor] = useState(defaults.avatarColor ?? "#4a7c59");
+  const [copied, setCopied] = useState(false);
   const today = new Date().toISOString().slice(0, 10);
 
   return (
     <form action={formAction} className="space-y-5">
+      {state.created ? (
+        <div className="rounded-[12px] border border-primary/25 bg-primary-fixed/30 p-5">
+          <div className="flex items-start gap-3">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-on-primary">
+              <Icon name="check" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="font-headline text-base font-bold text-on-surface">
+                Sign-in account created
+              </p>
+              <p className="mt-1 text-sm text-on-surface-variant">
+                Share this temporary password with {state.created.email} privately.
+                It works once and must be changed at first sign-in.
+              </p>
+              <div className="mt-3 flex flex-wrap items-center gap-2 rounded-[10px] bg-surface-container-lowest px-3 py-2">
+                <code className="text-sm font-bold tracking-wide text-on-surface">
+                  {state.created.tempPassword}
+                </code>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    await navigator.clipboard.writeText(state.created!.tempPassword);
+                    setCopied(true);
+                  }}
+                  className={buttonClass("secondary", "sm")}
+                >
+                  <Icon name={copied ? "check" : "content_copy"} className="!text-[16px]" />
+                  {copied ? "Copied" : "Copy"}
+                </button>
+              </div>
+              <Link
+                href={`/employees/${state.created.employeeId}`}
+                className="mt-3 inline-flex text-xs font-bold text-primary hover:underline"
+              >
+                Open employee profile
+              </Link>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
       {state.error ? (
         <div className="flex items-start gap-2.5 rounded-[12px] border border-error/20 bg-error-container/50 px-4 py-3 text-sm text-on-error-container">
           <Icon name="error" className="mt-0.5 !text-[18px]" />
@@ -195,12 +237,12 @@ export function EmployeeForm({
             <input type="hidden" name="avatarColor" value={color} />
           </div>
           <Field
-            label="Temporary password"
+            label="Temporary password (optional)"
             htmlFor="password"
             hint={passwordHint}
             error={state.fieldErrors?.password}
           >
-            <Input id="password" name="password" type="text" placeholder="At least 8 characters" />
+            <Input id="password" name="password" type="text" placeholder="Leave blank to generate one" />
           </Field>
         </FormSection>
       </section>

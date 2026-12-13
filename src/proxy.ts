@@ -16,11 +16,9 @@ export async function proxy(request: NextRequest) {
   }
 
   if (pathname === "/login") {
-    if (session) {
-      return NextResponse.redirect(
-        new URL(homeForRole(session.role), request.url),
-      );
-    }
+    // The page checks the database before bouncing a signed-in user, so a
+    // session that was invalidated by a password change still reaches this
+    // form instead of looping against the workspace guard.
     return NextResponse.next();
   }
 
@@ -30,7 +28,12 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(login);
   }
 
-  if (session.role === "employee" && !pathname.startsWith("/me")) {
+  // Every signed-in role can reach the password-change screen; the page
+  // itself decides who actually needs it. Without this exemption an employee
+  // with a temporary password bounces between /me/dashboard and here.
+  const isPasswordChange = pathname === "/change-password";
+
+  if (session.role === "employee" && !pathname.startsWith("/me") && !isPasswordChange) {
     return NextResponse.redirect(new URL("/me/dashboard", request.url));
   }
 

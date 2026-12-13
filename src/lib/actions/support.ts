@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { activities, employees, supportTickets, ticketMessages } from "@/db/schema";
-import { assertHr, getCurrentUser } from "@/lib/auth";
+import { assertHr, getActiveUser } from "@/lib/auth";
 import { statusLabel } from "@/lib/utils";
 import {
   isTicketPriority,
@@ -45,7 +45,7 @@ export async function createTicketAction(
   _state: TicketFormState,
   formData: FormData,
 ): Promise<TicketFormState> {
-  const user = await getCurrentUser();
+  const user = await getActiveUser();
   if (!user) throw new Error("Not authorised");
 
   const subject = text(formData, "subject");
@@ -106,7 +106,7 @@ export async function replyTicketAction(
   _state: TicketFormState,
   formData: FormData,
 ): Promise<TicketFormState> {
-  const user = await getCurrentUser();
+  const user = await getActiveUser();
   if (!user) throw new Error("Not authorised");
 
   const ticketId = Number(formData.get("ticketId"));
@@ -237,7 +237,7 @@ export async function updateTicketAction(formData: FormData) {
 }
 
 export async function closeTicketAction(formData: FormData) {
-  const user = await getCurrentUser();
+  const user = await getActiveUser();
   if (!user) throw new Error("Not authorised");
 
   const ticketId = Number(formData.get("ticketId"));

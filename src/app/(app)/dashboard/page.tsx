@@ -16,6 +16,8 @@ import {
   wfhRequests,
 } from "@/db/schema";
 import { requireHr } from "@/lib/auth";
+import { loadLiveFeed } from "@/lib/live-feed-data";
+import { LiveFeed } from "@/components/realtime/live-feed";
 import {
   formatDate,
   formatDateLong,
@@ -191,6 +193,7 @@ export default async function HrDashboardPage() {
       .groupBy(leaveTypes.name, leaveTypes.color),
   ]);
 
+  const liveFeed = await loadLiveFeed();
   const total = Number(totalEmployees[0]?.value ?? 0);
   const present = presentFrom(todayAttendance);
   const absent =
@@ -352,6 +355,14 @@ export default async function HrDashboardPage() {
           </div>
         </div>
       </section>
+
+      <LiveFeed
+        initialRows={liveFeed.initialRows}
+        sealedQuery={liveFeed.sealedQuery}
+        realtimeUrl={liveFeed.realtimeUrl}
+        userId={user.userId}
+        userName={user.name}
+      />
 
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
         <Card>

@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { and, eq, gte, inArray, lte } from "drizzle-orm";
 import { db } from "@/db";
 import { activities, employees, leaveRequests, wfhRequests } from "@/db/schema";
-import { assertHr, getCurrentUser } from "@/lib/auth";
+import { assertHr, getActiveUser } from "@/lib/auth";
 import { daysBetweenISO, todayISO } from "@/lib/utils";
 
 export type WfhFormState = {
@@ -61,7 +61,7 @@ export async function applyWfhAction(
   _state: WfhFormState,
   formData: FormData,
 ): Promise<WfhFormState> {
-  const user = await getCurrentUser();
+  const user = await getActiveUser();
   if (!user) {
     return { error: "Your session has expired. Please sign in again." };
   }
@@ -159,7 +159,7 @@ export async function applyWfhAction(
 }
 
 export async function cancelWfhAction(id: number) {
-  const user = await getCurrentUser();
+  const user = await getActiveUser();
   if (!user) throw new Error("Not authorised");
 
   const rows = await db

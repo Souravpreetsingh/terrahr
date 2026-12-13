@@ -59,9 +59,36 @@ Secrets are stored on the Worker, not in the repo:
 ```bash
 npx wrangler secret put DATABASE_URL
 npx wrangler secret put AUTH_SECRET
+npx wrangler secret put NEON_REALTIME_URL
+npx wrangler secret put NEON_REALTIME_SECRET
 ```
 
-Use the values from the Neon console and a long random `AUTH_SECRET`.
+Use the values from Neon and a long random `AUTH_SECRET`.
+
+`NEON_REALTIME_URL` / `NEON_REALTIME_SECRET` are the Realtime service variables
+for the linked branch. Get them with:
+
+```bash
+neon env pull --service postgres --service realtime
+```
+
+If they are absent the app still runs; the dashboard feed shows its stored rows
+and says Realtime is not enabled yet.
+
+### Enable Neon Realtime
+
+Realtime must be enabled on the branch, with the app origins allowed:
+
+```bash
+neon realtime enable \
+  --project-id <project-id> \
+  --branch production \
+  --allowed-origin https://terrahr.databasefreelancers01.workers.dev \
+  --allowed-origin http://localhost:3000
+```
+
+Then redeploy so the Worker receives `NEON_REALTIME_URL` and
+`NEON_REALTIME_SECRET`.
 
 ---
 
@@ -77,6 +104,31 @@ npm run db:seed      # load the clean FreelancersBix workspace (one admin, no sa
 Both are destructive/reseeding operations — see `README.md` before running them
 on production.
 
+### Adding the security columns and live feed to an existing database
+
+`scripts/schema.sql` is a full reset. On a database that already has real people
+and history, apply only the additive changes:
+
+```sql
+ALTER TABLE users ADD COLUMN IF NOT EXISTS must_change_password boolean NOT NULL DEFAULT false;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS token_version integer NOT NULL DEFAULT 0;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS failed_login_attempts integer NOT NULL DEFAULT 0;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS locked_until timestamptz;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS password_changed_at timestamptz;
+
+CREATE TABLE IF NOT EXISTS live_updates (
+  id uuid PRIMARY KEY,
+  employee_id integer REFERENCES employees(id) ON DELETE SET NULL,
+  author_name text NOT NULL,
+  body text NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS live_updates_created_at_idx ON live_updates(created_at);
+```
+
+Do this before deploying the matching app version: the sign-in and profile
+queries read the new `users` columns.
+
 ---
 
 ## Verification
@@ -87,6 +139,17 @@ curl -I https://terrahr.databasefreelancers01.workers.dev/login
 
 Expected: `200` for `/login`; `/` redirects to `/login`; protected routes redirect
 to `/login?next=…` when signed out.
+
+After signing in, the dashboard should show **Live workspace feed** with a green
+**Live** badge. Insert a row directly to prove delivery without a refresh:
+
+```sql
+INSERT INTO live_updates (id, author_name, body)
+VALUES (gen_random_uuid(), 'Deploy check', 'Hello from Postgres');
+```
+
+The row should appear in an already-open dashboard within a second. Delete it
+afterwards if the workspace should stay empty.
 
 Sign in with a seeded account (see `README.md`). If sign-in fails after a
 redeploy, confirm `DATABASE_URL` and `AUTH_SECRET` are present on the Worker and
